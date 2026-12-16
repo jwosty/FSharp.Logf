@@ -11,6 +11,10 @@ nuget FSharp.Core = 8.0.100
 nuget Microsoft.Extensions.Logging 6.0.0
 nuget Microsoft.Extensions.Logging.Console
 nuget Microsoft.NET.Test.Sdk
+# BenchmarkDotNet depends on Perfolizer which depends on Pragmastat. BDN implicitly requires Pragmastat 3.x -- anything
+# higher fails at runtime -- but doesn't declare such package constraints.
+# So just work around this and pin it ourselves for now until BDN gets fixed
+nuget Pragmastat ~> 3.2
 nuget Serilog
 nuget Serilog.Extensions.Logging
 nuget Serilog.Sinks.File

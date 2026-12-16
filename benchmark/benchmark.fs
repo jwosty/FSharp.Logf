@@ -136,11 +136,11 @@ type Benchmarks() =
     [<Benchmark>]
     member this.LogfTwoParamsNoop () = this.LogfTwoParams (this.providerInst, LogLevel.Debug)
     [<Benchmark>]
-    member this.TenParams () = this.LogMethodTwoParams this.providerInst
+    member this.TenParams () = this.LogMethodTenParams this.providerInst
     [<Benchmark>]
-    member this.LogfTenParams () = this.LogfTwoParams this.providerInst
+    member this.LogfTenParams () = this.LogfTenParams this.providerInst
     [<Benchmark>]
-    member this.LogfTenParamsPercentA () = this.LogfTwoParams this.providerInst
+    member this.LogfTenParamsPercentA () = this.LogfTenParamsPercentA this.providerInst
     
 
 module Main =
