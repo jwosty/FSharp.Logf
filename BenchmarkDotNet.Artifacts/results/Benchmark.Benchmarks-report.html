@@ -2,7 +2,7 @@
 <html lang='en'>
 <head>
 <meta charset='utf-8' />
-<title>Benchmark.Benchmarks-20230708-143607</title>
+<title>Benchmark.Benchmarks-20261216-142007</title>
 
 <style type="text/css">
 	table { border-collapse: collapse; display: block; width: 100%; overflow: auto; }
@@ -13,41 +13,41 @@
 </head>
 <body>
 <pre><code>
-BenchmarkDotNet=v0.13.5, OS=macOS Monterey 12.6 (21G115) [Darwin 21.6.0]
+BenchmarkDotNet v0.15.8, macOS 27.2.1 (26B131) [Darwin 27.2.0]
 Apple M1 Pro, 1 CPU, 10 logical and 10 physical cores
-.NET SDK=7.0.102
-  [Host]   : .NET 7.0.4 (7.0.423.11508), Arm64 RyuJIT AdvSIMD DEBUG
-  .NET 7.0 : .NET 7.0.4 (7.0.423.11508), Arm64 RyuJIT AdvSIMD
+.NET SDK 10.0.404
+  [Host]    : .NET 10.0.15 (10.0.15, 10.0.1526.53008), Arm64 RyuJIT armv8.0-a DEBUG
+  .NET 10.0 : .NET 10.0.15 (10.0.15, 10.0.1526.53008), Arm64 RyuJIT armv8.0-a
 </code></pre>
-<pre><code>Job=.NET 7.0  Runtime=.NET 7.0  InvocationCount=1  
+<pre><code>Job=.NET 10.0  Runtime=.NET 10.0  InvocationCount=1  
 UnrollFactor=1  
 </code></pre>
 
 <table>
-<thead><tr><th>         Method</th><th>size</th><th>   provider</th><th> Mean</th><th>Error</th><th>StdDev</th><th>Median</th><th>Ratio</th><th>RatioSD</th>
+<thead><tr><th>Method         </th><th>size</th><th>provider   </th><th>Mean  </th><th>Error</th><th>StdDev</th><th>Median</th><th>Ratio</th><th>RatioSD</th>
 </tr>
-</thead><tbody><tr><td>NoParams</td><td>10000</td><td>NullLogger</td><td>122.0 &mu;s</td><td>1.59 &mu;s</td><td>1.33 &mu;s</td><td>122.3 &mu;s</td><td>1.00</td><td>0.00</td>
-</tr><tr><td>LogfNoParams</td><td>10000</td><td>NullLogger</td><td>2,073.9 &mu;s</td><td>40.49 &mu;s</td><td>64.22 &mu;s</td><td>2,066.9 &mu;s</td><td>17.23</td><td>0.59</td>
-</tr><tr><td>OneParam</td><td>10000</td><td>NullLogger</td><td>584.0 &mu;s</td><td>8.80 &mu;s</td><td>10.48 &mu;s</td><td>579.2 &mu;s</td><td>4.81</td><td>0.09</td>
-</tr><tr><td>LogfOneParam</td><td>10000</td><td>NullLogger</td><td>12,381.4 &mu;s</td><td>167.44 &mu;s</td><td>139.82 &mu;s</td><td>12,375.2 &mu;s</td><td>101.46</td><td>1.43</td>
-</tr><tr><td>TwoParams</td><td>10000</td><td>NullLogger</td><td>642.2 &mu;s</td><td>12.77 &mu;s</td><td>14.70 &mu;s</td><td>640.3 &mu;s</td><td>5.29</td><td>0.15</td>
-</tr><tr><td>LogfTwoParams</td><td>10000</td><td>NullLogger</td><td>14,343.1 &mu;s</td><td>143.47 &mu;s</td><td>305.74 &mu;s</td><td>14,281.5 &mu;s</td><td>118.72</td><td>3.42</td>
-</tr><tr><td>TwoParamsNoop</td><td>10000</td><td>NullLogger</td><td>643.6 &mu;s</td><td>12.56 &mu;s</td><td>12.33 &mu;s</td><td>642.2 &mu;s</td><td>5.29</td><td>0.12</td>
-</tr><tr><td>LogfTwoParamsNoop</td><td>10000</td><td>NullLogger</td><td>15,760.4 &mu;s</td><td>821.98 &mu;s</td><td>2,423.63 &mu;s</td><td>14,351.6 &mu;s</td><td>168.37</td><td>7.27</td>
-</tr><tr><td>TenParams</td><td>10000</td><td>NullLogger</td><td>625.7 &mu;s</td><td>1.19 &mu;s</td><td>0.93 &mu;s</td><td>626.0 &mu;s</td><td>5.13</td><td>0.06</td>
-</tr><tr><td>LogfTenParams</td><td>10000</td><td>NullLogger</td><td>14,126.6 &mu;s</td><td>88.08 &mu;s</td><td>193.34 &mu;s</td><td>14,032.5 &mu;s</td><td>116.22</td><td>1.98</td>
-</tr><tr><td>LogfTenParamsPercentA</td><td>10000</td><td>NullLogger</td><td>14,195.1 &mu;s</td><td>153.53 &mu;s</td><td>333.76 &mu;s</td><td>14,064.1 &mu;s</td><td>117.76</td><td>4.90</td>
-</tr><tr><td>NoParams</td><td>10000</td><td>SerilogFileLogger</td><td>32,374.2 &mu;s</td><td>4,941.73 &mu;s</td><td>13,938.22 &mu;s</td><td>25,409.6 &mu;s</td><td>1.00</td><td>0.00</td>
-</tr><tr><td>LogfNoParams</td><td>10000</td><td>SerilogFileLogger</td><td>26,232.1 &mu;s</td><td>576.45 &mu;s</td><td>1,606.90 &mu;s</td><td>25,817.1 &mu;s</td><td>0.91</td><td>0.25</td>
-</tr><tr><td>OneParam</td><td>10000</td><td>SerilogFileLogger</td><td>26,390.6 &mu;s</td><td>492.75 &mu;s</td><td>1,323.75 &mu;s</td><td>25,857.3 &mu;s</td><td>0.90</td><td>0.25</td>
-</tr><tr><td>LogfOneParam</td><td>10000</td><td>SerilogFileLogger</td><td>35,333.3 &mu;s</td><td>673.83 &mu;s</td><td>1,197.74 &mu;s</td><td>34,926.7 &mu;s</td><td>0.97</td><td>0.36</td>
-</tr><tr><td>TwoParams</td><td>10000</td><td>SerilogFileLogger</td><td>27,587.1 &mu;s</td><td>458.73 &mu;s</td><td>872.78 &mu;s</td><td>27,492.8 &mu;s</td><td>0.80</td><td>0.29</td>
-</tr><tr><td>LogfTwoParams</td><td>10000</td><td>SerilogFileLogger</td><td>43,478.5 &mu;s</td><td>824.18 &mu;s</td><td>1,826.33 &mu;s</td><td>42,630.2 &mu;s</td><td>1.38</td><td>0.44</td>
-</tr><tr><td>TwoParamsNoop</td><td>10000</td><td>SerilogFileLogger</td><td>729.8 &mu;s</td><td>6.53 &mu;s</td><td>5.45 &mu;s</td><td>728.3 &mu;s</td><td>0.02</td><td>0.00</td>
-</tr><tr><td>LogfTwoParamsNoop</td><td>10000</td><td>SerilogFileLogger</td><td>14,447.3 &mu;s</td><td>150.60 &mu;s</td><td>336.83 &mu;s</td><td>14,404.2 &mu;s</td><td>0.46</td><td>0.15</td>
-</tr><tr><td>TenParams</td><td>10000</td><td>SerilogFileLogger</td><td>27,524.1 &mu;s</td><td>547.17 &mu;s</td><td>767.06 &mu;s</td><td>27,485.7 &mu;s</td><td>0.61</td><td>0.22</td>
-</tr><tr><td>LogfTenParams</td><td>10000</td><td>SerilogFileLogger</td><td>43,576.9 &mu;s</td><td>824.61 &mu;s</td><td>1,810.05 &mu;s</td><td>42,777.8 &mu;s</td><td>1.37</td><td>0.44</td>
-</tr><tr><td>LogfTenParamsPercentA</td><td>10000</td><td>SerilogFileLogger</td><td>42,997.8 &mu;s</td><td>817.12 &mu;s</td><td>637.96 &mu;s</td><td>42,865.1 &mu;s</td><td>1.00</td><td>0.31</td>
+</thead><tbody><tr><td>NoParams</td><td>10000</td><td>NullLogger</td><td>141.4 &mu;s</td><td>2.19 &mu;s</td><td>2.05 &mu;s</td><td>141.6 &mu;s</td><td>1.00</td><td>0.02</td>
+</tr><tr><td>LogfNoParams</td><td>10000</td><td>NullLogger</td><td>3,320.6 &mu;s</td><td>65.42 &mu;s</td><td>82.74 &mu;s</td><td>3,345.0 &mu;s</td><td>23.49</td><td>0.66</td>
+</tr><tr><td>OneParam</td><td>10000</td><td>NullLogger</td><td>304.9 &mu;s</td><td>5.17 &mu;s</td><td>9.45 &mu;s</td><td>303.9 &mu;s</td><td>2.16</td><td>0.07</td>
+</tr><tr><td>LogfOneParam</td><td>10000</td><td>NullLogger</td><td>8,702.0 &mu;s</td><td>895.78 &mu;s</td><td>2,467.23 &mu;s</td><td>7,728.4 &mu;s</td><td>61.57</td><td>17.39</td>
+</tr><tr><td>TwoParams</td><td>10000</td><td>NullLogger</td><td>325.3 &mu;s</td><td>5.71 &mu;s</td><td>7.01 &mu;s</td><td>326.1 &mu;s</td><td>2.30</td><td>0.06</td>
+</tr><tr><td>LogfTwoParams</td><td>10000</td><td>NullLogger</td><td>12,968.0 &mu;s</td><td>257.04 &mu;s</td><td>663.50 &mu;s</td><td>12,797.6 &mu;s</td><td>91.75</td><td>4.84</td>
+</tr><tr><td>TwoParamsNoop</td><td>10000</td><td>NullLogger</td><td>326.9 &mu;s</td><td>6.47 &mu;s</td><td>9.88 &mu;s</td><td>326.3 &mu;s</td><td>2.31</td><td>0.08</td>
+</tr><tr><td>LogfTwoParamsNoop</td><td>10000</td><td>NullLogger</td><td>12,627.8 &mu;s</td><td>185.67 &mu;s</td><td>266.28 &mu;s</td><td>12,542.2 &mu;s</td><td>89.35</td><td>2.24</td>
+</tr><tr><td>TenParams</td><td>10000</td><td>NullLogger</td><td>869.3 &mu;s</td><td>16.69 &mu;s</td><td>17.14 &mu;s</td><td>873.0 &mu;s</td><td>6.15</td><td>0.15</td>
+</tr><tr><td>LogfTenParams</td><td>10000</td><td>NullLogger</td><td>52,968.9 &mu;s</td><td>890.39 &mu;s</td><td>832.87 &mu;s</td><td>53,208.0 &mu;s</td><td>374.77</td><td>7.78</td>
+</tr><tr><td>LogfTenParamsPercentA</td><td>10000</td><td>NullLogger</td><td>52,830.7 &mu;s</td><td>767.32 &mu;s</td><td>717.75 &mu;s</td><td>52,880.4 &mu;s</td><td>373.79</td><td>7.22</td>
+</tr><tr><td>NoParams</td><td>10000</td><td>SerilogFileLogger</td><td>30,672.1 &mu;s</td><td>613.31 &mu;s</td><td>1,594.08 &mu;s</td><td>30,555.2 &mu;s</td><td>1.00</td><td>0.07</td>
+</tr><tr><td>LogfNoParams</td><td>10000</td><td>SerilogFileLogger</td><td>33,471.6 &mu;s</td><td>668.43 &mu;s</td><td>1,467.21 &mu;s</td><td>33,427.8 &mu;s</td><td>1.09</td><td>0.07</td>
+</tr><tr><td>OneParam</td><td>10000</td><td>SerilogFileLogger</td><td>33,101.0 &mu;s</td><td>861.33 &mu;s</td><td>2,415.28 &mu;s</td><td>32,568.7 &mu;s</td><td>1.08</td><td>0.10</td>
+</tr><tr><td>LogfOneParam</td><td>10000</td><td>SerilogFileLogger</td><td>44,298.8 &mu;s</td><td>878.02 &mu;s</td><td>1,583.25 &mu;s</td><td>43,974.8 &mu;s</td><td>1.45</td><td>0.09</td>
+</tr><tr><td>TwoParams</td><td>10000</td><td>SerilogFileLogger</td><td>34,201.6 &mu;s</td><td>669.08 &mu;s</td><td>1,727.12 &mu;s</td><td>34,023.1 &mu;s</td><td>1.12</td><td>0.08</td>
+</tr><tr><td>LogfTwoParams</td><td>10000</td><td>SerilogFileLogger</td><td>50,722.1 &mu;s</td><td>1,010.17 &mu;s</td><td>1,542.64 &mu;s</td><td>50,732.4 &mu;s</td><td>1.66</td><td>0.10</td>
+</tr><tr><td>TwoParamsNoop</td><td>10000</td><td>SerilogFileLogger</td><td>540.6 &mu;s</td><td>10.43 &mu;s</td><td>14.96 &mu;s</td><td>537.6 &mu;s</td><td>0.02</td><td>0.00</td>
+</tr><tr><td>LogfTwoParamsNoop</td><td>10000</td><td>SerilogFileLogger</td><td>12,799.9 &mu;s</td><td>185.10 &mu;s</td><td>282.67 &mu;s</td><td>12,846.3 &mu;s</td><td>0.42</td><td>0.02</td>
+</tr><tr><td>TenParams</td><td>10000</td><td>SerilogFileLogger</td><td>46,053.6 &mu;s</td><td>852.72 &mu;s</td><td>1,722.53 &mu;s</td><td>46,227.8 &mu;s</td><td>1.51</td><td>0.09</td>
+</tr><tr><td>LogfTenParams</td><td>10000</td><td>SerilogFileLogger</td><td>107,754.4 &mu;s</td><td>1,944.45 &mu;s</td><td>2,910.36 &mu;s</td><td>107,819.3 &mu;s</td><td>3.52</td><td>0.20</td>
+</tr><tr><td>LogfTenParamsPercentA</td><td>10000</td><td>SerilogFileLogger</td><td>111,541.6 &mu;s</td><td>2,201.88 &mu;s</td><td>2,939.44 &mu;s</td><td>111,846.2 &mu;s</td><td>3.65</td><td>0.20</td>
 </tr></tbody></table>
 </body>
 </html>
