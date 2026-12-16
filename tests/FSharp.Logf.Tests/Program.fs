@@ -298,11 +298,14 @@ let allTests =
                 let x = {| Latitude = 25; Longitude = 134 |}
                 (fun l -> logfi l "Processing %A{@sensorInput}" x)
                 |> assertEquivalent
+                    // NOTE: Fable USED to print "Processing [object Object]" here, but starting in 5.0.0-alpha10 it
+                    // aligns closer with the .NET FSharp.Core behavior (a "breaking" change, but a welcome one).
+                    // So really, the observed behavior of %A (and therefore this test) depends on what version of Fable
+                    // is selected downstream. Just something to keep in mind.
 #if !FABLE_COMPILER
-                    """Processing {"Latitude":25,"Longitude":134}"""
+                    @"Processing {""Latitude"":25,""Longitude"":134}"
 #else
-                    // This is just how Fable formats %A objects... Not going to override its behavior.
-                    """Processing [object Object]"""
+                    "Processing { Latitude = 25\n  Longitude = 134 }"
 #endif
                     ["@sensorInput", x]
             )
