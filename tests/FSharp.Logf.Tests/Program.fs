@@ -683,6 +683,22 @@ let allTests =
 #endif
                 )
             ]
+            theory "Calling a partially applied logf multiple times" (mkLogfCaseData ()) (fun (logfFunc, emptyLogLine, level) ->
+                let l = mkLogger ()
+                let logVisitor = logfFunc l level "Hello, %s{name}! You are visitor %d."
+                logVisitor "Alice" 1
+                logVisitor "Bob" 2
+
+                l.Lines |> List.ofSeq |> Expect.equal "Log lines" [
+#if !FABLE_COMPILER
+                    { emptyLogLine with message = "Hello, {name}! You are visitor 1."; args = ["name", "Alice"] }
+                    { emptyLogLine with message = "Hello, {name}! You are visitor 2."; args = ["name", "Bob"] }
+#else
+                    { emptyLogLine with message = "Hello, Alice! You are visitor 1." }
+                    { emptyLogLine with message = "Hello, Bob! You are visitor 2." }
+#endif
+                ]
+            )
         ]
         testList "Functions log at the correct level" [
             for (level, logfVariant, elogfVariantOpt) in [
