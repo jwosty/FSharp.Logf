@@ -223,7 +223,7 @@ let escapeUnpairedBrackets (format: Format<'Printer, 'State, 'Residue, 'Result, 
 
 let klogf (continuation: string -> obj[] -> 'Result) (format: Format<'T, unit, string, 'Result, 'Tuple>) : 'T =
     let fmt' = escapeUnpairedBrackets format
-    doPrintfFromEnv fmt' (LogfEnv(continuation))
+    doPrintf fmt' (fun _ -> LogfEnv(continuation))
 
 let logf (logger: ILogger) logLevel format =
     klogf (fun msg args -> logger.Log(logLevel, msg, args)) format
